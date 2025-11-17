@@ -78,9 +78,8 @@ const DashboardStart = () => {
         await api.put(`/hole/open`, { holeNumber: Number(holeNumber) });
       } else if (title === "ขอรถกอล์ฟช่วย") {
         await api.put(`/hole/help-car`, { holeNumber: Number(holeNumber), description: description || "" });
-      } else if (title === "สลับรถกอล์ฟให้กลุ่มนี้") {
-        await api.put(`/hole/go-car`, { holeNumber: Number(holeNumber) });
       }
+      // ❌ เอาส่วน else if ของ "สลับรถกอล์ฟให้กลุ่มนี้" ออกแล้ว
       await fetchHoleStatuses();
       setPopup({ title: "ดำเนินการสำเร็จ", isError: false });
     } catch (err) {
@@ -190,10 +189,9 @@ const DashboardStart = () => {
         <div className="border-2 border-gray-600 rounded-xl p-4 shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 justify-items-center sm:justify-items-stretch">
             <HoleCard title="แจ้งปิดหลุม" color="red" showIssue={true} ask={askHoleAction} />
-            
             <HoleCard title="แจ้งเปิดใช้งานหลุม" color="green" ask={askHoleAction} />
             <HoleCard title="ขอรถกอล์ฟช่วย" color="orange" showName={true} ask={askHoleAction} />
-            <HoleCard title="สลับรถกอล์ฟให้กลุ่มนี้" color="yellow"  ask={askHoleAction} />
+            {/* ❌ ลบการ์ด 'สลับรถกอล์ฟให้กลุ่มนี้' ออกแล้ว */}
           </div>
         </div>
       </section>
